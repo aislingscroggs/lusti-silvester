@@ -17,6 +17,7 @@ create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 
 create table if not exists private.config (key text primary key, value text not null);
+alter table private.config enable row level security;  -- zusätzlich: keine Policies = kein Zugriff über die API
 
 insert into private.config (key, value) values
   ('notify_url',     'https://DEIN-PROJEKT.supabase.co/functions/v1/notify-admins'),
