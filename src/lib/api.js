@@ -34,6 +34,10 @@ export async function signupIsOpen() {
   return check(await supabase.rpc('signup_is_open'))
 }
 
+export async function drinksMenuUrl() {
+  return check(await supabase.rpc('drinks_menu_url'))
+}
+
 export async function register({ name, email, guests }) {
   // Ohne .select(): Gäste dürfen nichts zurücklesen.
   const { error } = await supabase.from('registrations').insert({ name, email, guests })
@@ -65,11 +69,29 @@ export async function deleteRegistration(id) {
 }
 
 export async function getSettings() {
-  return check(await supabase.from('settings').select('signup_open, templates').eq('id', 1).single())
+  return check(await supabase.from('settings').select('*').eq('id', 1).single())
 }
 
 export async function updateSettings(patch) {
   check(await supabase.from('settings').update(patch).eq('id', 1))
+}
+
+// Getränkekarte: immer unter demselben Namen speichern, Link mit Version gegen alten Cache
+const DRINKS_PATH = 'getraenkekarte.pdf'
+
+export async function uploadDrinksMenu(file) {
+  if (file.type !== 'application/pdf') throw new Error('Bitte eine PDF-Datei wählen.')
+  if (file.size > 10 * 1024 * 1024) throw new Error('Die Datei ist größer als 10 MB.')
+  const files = supabase.storage.from('files')
+  check(await files.upload(DRINKS_PATH, file, { upsert: true, contentType: 'application/pdf', cacheControl: '60' }))
+  const url = `${files.getPublicUrl(DRINKS_PATH).data.publicUrl}?v=${Date.now()}`
+  await updateSettings({ drinks_url: url })
+  return url
+}
+
+export async function removeDrinksMenu() {
+  check(await supabase.storage.from('files').remove([DRINKS_PATH]))
+  await updateSettings({ drinks_url: null })
 }
 
 export async function isAdmin() {

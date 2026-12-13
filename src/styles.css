@@ -115,3 +115,9 @@ button.danger{margin-top:18px;background:transparent;color:var(--no);border-colo
 .login a{color:var(--acc)}
 .setup{padding-top:56px;max-width:720px}
 .pad{padding-top:40px}
+
+/* ---------- Getränkekarte & Fisch ---------- */
+a.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1226}
+a.drinks{font-size:16px}
+.fish{display:flex;justify-content:center;padding:8px 16px 48px}
+.fish img{width:min(240px,60vw);height:auto;border-radius:24px}

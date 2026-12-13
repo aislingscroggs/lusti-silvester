@@ -1,5 +1,6 @@
 -- Silvester Lusti – Datenbank-Schema
--- Einmal komplett im Supabase SQL Editor ausführen (Dashboard → SQL Editor → New query).
+-- Einmal komplett im Supabase SQL Editor ausführen (Dashboard → SQL Editor → New query),
+-- danach 02_getraenkekarte.sql.
 --
 -- Wer darf was?
 --   Gäste (nicht eingeloggt): sich eintragen (nur Name, E-Mail, Mitbringsel). Nichts lesen.

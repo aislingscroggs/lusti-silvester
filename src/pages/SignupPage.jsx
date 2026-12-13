@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { invitation as inv } from '../content/invitation.js'
-import { register, signupIsOpen } from '../lib/api.js'
+import { drinksMenuUrl, register, signupIsOpen } from '../lib/api.js'
+import fisch from '../assets/fisch.jpg'
 import { MAX_GUESTS } from '../lib/registrations.js'
 
 const EMPTY = { name: '', email: '', guests: [''], rules: false, website: '' }
@@ -11,9 +12,11 @@ export default function SignupPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(null)
+  const [drinks, setDrinks] = useState(null)
 
   useEffect(() => {
     signupIsOpen().then(setOpen, () => setOpen(true))
+    drinksMenuUrl().then((u) => setDrinks(u?.startsWith('https://') ? u : null), () => {})
   }, [])
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
@@ -80,6 +83,15 @@ export default function SignupPage() {
             </div>
             <p className="pill">{inv.barNote}</p>
           </section>
+
+          {drinks && (
+            <section>
+              <h2>Getränkekarte</h2>
+              <a className="btn pri drinks" href={drinks} target="_blank" rel="noreferrer">
+                Getränkekarte öffnen (PDF)
+              </a>
+            </section>
+          )}
 
           <section>
             <h2>Regeln</h2>
@@ -157,6 +169,10 @@ export default function SignupPage() {
           )}
         </aside>
       </main>
+
+      <footer className="fish">
+        <img src={fisch} alt="Ein blauer Fisch schaut skeptisch" width="240" height="248" />
+      </footer>
     </>
   )
 }

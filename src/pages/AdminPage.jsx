@@ -46,7 +46,7 @@ export default function AdminPage() {
 
 function Dashboard({ email }) {
   const [list, setList] = useState(null)
-  const [settings, setSettings] = useState({ signup_open: true, templates: DEFAULT_TEMPLATES })
+  const [settings, setSettings] = useState({ signup_open: true, templates: DEFAULT_TEMPLATES, drinks_url: null })
   const [tab, setTab] = useState('list')
   const [loadError, setLoadError] = useState('')
   const [toast, showToast] = useToast()
@@ -55,7 +55,7 @@ function Dashboard({ email }) {
     try {
       const [rows, s] = await Promise.all([api.listRegistrations(), api.getSettings()])
       setList(rows)
-      setSettings({ signup_open: s.signup_open, templates: { ...DEFAULT_TEMPLATES, ...s.templates } })
+      setSettings({ signup_open: s.signup_open, templates: { ...DEFAULT_TEMPLATES, ...s.templates }, drinks_url: s.drinks_url || null })
       setLoadError('')
     } catch (e) {
       setLoadError(`Laden fehlgeschlagen: ${e.message}`)
@@ -145,6 +145,9 @@ function Dashboard({ email }) {
             email={email}
             signupOpen={settings.signup_open}
             onSignupOpen={setSignupOpen}
+            drinksUrl={settings.drinks_url}
+            onDrinksUrl={(drinks_url) => setSettings((s) => ({ ...s, drinks_url }))}
+            toast={showToast}
           />
         )}
       </main>

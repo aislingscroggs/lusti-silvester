@@ -4,7 +4,8 @@
   (vollständiger Name, E-Mail, bis zu 5 Mitbringsel).
 - **Admin-Bereich** (`/#admin`, mit Login): Anmeldungen live sehen, die Person und jedes Mitbringsel
   einzeln zu- oder absagen, den passenden Mailtext (Zusage / Teilweise / Absage) kopieren,
-  Gästeliste für die Security, Mailvorlagen bearbeiten, Anmeldung öffnen/schließen, CSV-Export.
+  Gästeliste für die Security, Mailvorlagen bearbeiten, Anmeldung öffnen/schließen, CSV-Export,
+  Getränkekarte (PDF) hochladen – sie erscheint dann auf der Anmeldeseite.
 
 Frontend: Vite + React auf GitHub Pages. Datenbank und Login: [Supabase](https://supabase.com) (Gratis-Tarif).
 
@@ -13,7 +14,8 @@ Frontend: Vite + React auf GitHub Pages. Datenbank und Login: [Supabase](https:/
 ### 1. Supabase
 
 1. Auf supabase.com ein kostenloses Projekt anlegen (Region z.B. Frankfurt).
-2. **SQL Editor → New query**: den Inhalt von [`supabase/schema.sql`](supabase/schema.sql) einfügen und ausführen.
+2. **SQL Editor → New query**: den Inhalt von [`supabase/schema.sql`](supabase/schema.sql) einfügen und ausführen,
+   danach genauso [`supabase/02_getraenkekarte.sql`](supabase/02_getraenkekarte.sql).
 3. **Authentication → Sign In / Providers**: „Allow new users to sign up“ **ausschalten**
    (nur du sollst ein Konto haben).
 4. **Authentication → Users → Add user → Create new user**: deine E-Mail und ein Passwort,
@@ -68,9 +70,11 @@ höchstens 5 Mitbringsel. Gäste können nur Name, E-Mail und Mitbringsel setzen
 
 ```
 supabase/schema.sql          Tabellen, Zugriffsregeln, Live-Updates
+supabase/02_getraenkekarte.sql  Speicher für die Getränkekarte (PDF)
 src/
   App.jsx                    Weiche: Anmeldeseite oder #admin
   content/invitation.js      Einladungstext
+  assets/fisch.jpg           Der Fisch unten auf der Anmeldeseite
   pages/
     SignupPage.jsx           Öffentliche Seite mit Formular
     AdminPage.jsx            Login-Prüfung, Daten laden, live aktualisieren
@@ -81,7 +85,7 @@ src/
     RegistrationPanel.jsx    Häkchen pro Person, Mailtext, Löschen
     GuestList.jsx            Gästeliste für die Security
     Templates.jsx            Mailvorlagen bearbeiten
-    Settings.jsx             Anmeldung öffnen/schließen, CSV-Export, Abmelden
+    Settings.jsx             Anmeldung öffnen/schließen, Getränkekarte, CSV-Export, Abmelden
     Toast.jsx                Hinweis-Einblendung, Kopieren
   lib/
     supabase.js              Verbindung
