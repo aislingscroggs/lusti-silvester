@@ -52,10 +52,25 @@ export default function SignupPage() {
     <>
       <header className="hero">
         <div className="wrap">
-          <h1>{inv.title}</h1>
+          <h1>
+            {inv.heroTop}
+            <span className="out">{inv.heroBottom}</span>
+          </h1>
+          <div className="meta">
+            <span>{inv.date}</span>
+            <b>{inv.doors}</b>
+          </div>
           <p className="lead">{inv.intro}</p>
         </div>
       </header>
+
+      <div className="ticker" aria-hidden="true">
+        <div>
+          {[0, 1].map((n) =>
+            inv.ticker.map((t) => <span key={`${n}-${t}`}>{t} ✦</span>),
+          )}
+        </div>
+      </div>
 
       <main className="wrap signup">
         <div className="info">

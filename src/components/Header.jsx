@@ -12,7 +12,7 @@ export default function Header({ list, signupOpen }) {
     [open, 'Mails offen'],
   ]
   return (
-    <header>
+    <header className="admin">
       <div className="wrap">
         <h1>Silvester in der Lusti</h1>
         <p>Admin · Anmeldung {signupOpen ? 'offen' : 'geschlossen'} · <a href="#">Zur Anmeldeseite</a></p>

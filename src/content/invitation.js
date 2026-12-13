@@ -2,6 +2,11 @@
 
 export const invitation = {
   title: 'Silvester in der Lusti',
+  heroTop: 'Silvester',
+  heroBottom: 'in der Lusti',
+  date: '31.12.2026',
+  doors: 'Türen ab 21:00',
+  ticker: ['Letztes Silvester in der Lusti', '3 Wohnungen', '2 Stockwerke', 'Dancefloor', 'Technofloor im Bad', 'Beerpong', '2 Konzerte', 'DJs bis spät', 'Nur mit Anmeldung'],
   intro:
     'Wir feiern zum letzten Mal in der Lusti ein Silvester und würden uns über dein Erscheinen sehr freuen! Der Plan: eine Party über 3 Wohnungen auf 2 Stockwerken.',
 

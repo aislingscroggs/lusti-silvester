@@ -60,6 +60,18 @@ eintragen. Im Code muss nichts angepasst werden (`base: './'` in `vite.config.js
 Die Datenbank prüft außerdem: Vor- und Nachname, gültige E-Mail, jede E-Mail nur einmal,
 höchstens 5 Mitbringsel. Gäste können nur Name, E-Mail und Mitbringsel setzen.
 
+## Schriften
+
+Das Design nutzt **Termina** (Überschriften) und **Neue Helvetica** (Text). Beide sind Kaufschriften:
+
+- **Termina** über Adobe Fonts: auf fonts.adobe.com Termina zu einem **Web Project** hinzufügen,
+  als Domain `aislingscroggs.github.io` (und für lokal `localhost`) eintragen. Die Projekt-ID
+  (z.B. `abc1def`) als Repo-Variable `VITE_ADOBE_FONTS_KIT` anlegen (und lokal in `.env.local`).
+- **Neue Helvetica** / Helvetica Neue ist auf Apple-Geräten installiert und wird dort genutzt.
+  Wer eine Web-Lizenz hat, kann die Schrift über `@font-face` in `src/styles.css` einbinden.
+
+Ohne diese Schriften springen freie Ersatzschriften ein: Archivo extrabreit statt Termina, Inter statt Helvetica.
+
 ## Inhalte anpassen
 
 - Einladungstext, Programm, Regeln: [`src/content/invitation.js`](src/content/invitation.js)
