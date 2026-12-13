@@ -86,6 +86,12 @@ function Dashboard({ email }) {
     }
   }
 
+  // Nach erfolgreichem Versand (die Edge Function hat schon gespeichert)
+  const markSent = (id, iso) =>
+    setList((l) =>
+      l.map((x) => (x.id === id ? { ...x, sent: true, sentAt: new Date(iso || Date.now()).toLocaleDateString('de-AT') } : x)),
+    )
+
   const remove = async (id) => {
     setList((l) => l.filter((x) => x.id !== id))
     try {
@@ -135,7 +141,14 @@ function Dashboard({ email }) {
         {loadError && <p className="err">{loadError}</p>}
 
         {tab === 'list' && (
-          <Registrations list={list} tpl={settings.templates} onUpdate={update} onDelete={remove} toast={showToast} />
+          <Registrations
+            list={list}
+            tpl={settings.templates}
+            onUpdate={update}
+            onSent={markSent}
+            onDelete={remove}
+            toast={showToast}
+          />
         )}
         {tab === 'guests' && <GuestList list={list} toast={showToast} />}
         {tab === 'tpl' && <Templates tpl={settings.templates} onChange={changeTemplates} toast={showToast} />}

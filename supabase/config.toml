@@ -1,0 +1,7 @@
+# Nur für das Deployen der Edge Functions mit der Supabase CLI.
+# Beide Funktionen prüfen selbst, wer sie aufruft (Admin-Login bzw. Webhook-Secret).
+[functions.send-decision]
+verify_jwt = false
+
+[functions.notify-admins]
+verify_jwt = false

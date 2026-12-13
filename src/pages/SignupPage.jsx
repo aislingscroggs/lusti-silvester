@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { invitation as inv } from '../content/invitation.js'
 import { drinksMenuUrl, register, signupIsOpen } from '../lib/api.js'
 import fisch from '../assets/fisch.jpg'
+import AsciiImage from '../components/AsciiImage.jsx'
+import DitherCanvas from '../components/DitherCanvas.jsx'
 import { MAX_GUESTS } from '../lib/registrations.js'
 
 const EMPTY = { name: '', email: '', guests: [''], rules: false, website: '' }
@@ -51,14 +53,22 @@ export default function SignupPage() {
   return (
     <>
       <header className="hero">
-        <div className="wrap">
-          <h1>
-            {inv.heroTop}
-            <span className="out">{inv.heroBottom}</span>
-          </h1>
-          <div className="meta">
-            <span>{inv.date}</span>
-            <b>{inv.doors}</b>
+        <DitherCanvas className="dither" />
+        <div className="wrap hero-in">
+          <div className="topline">
+            <span>{inv.presents}</span>
+            <span className="datebox">{inv.date}</span>
+          </div>
+          <h1>{inv.heroTop}</h1>
+          <p className="hero2">{inv.heroBottom}</p>
+          <p className="subline">{inv.subline}</p>
+          <div className="lineup">
+            {inv.lineup.map((x) => (
+              <span key={x.l}>
+                <sup>{x.t}</sup>
+                {x.l}
+              </span>
+            ))}
           </div>
           <p className="lead">{inv.intro}</p>
         </div>
@@ -138,7 +148,7 @@ export default function SignupPage() {
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
-              <h2>Anmeldung</h2>
+              <h2>Anmeldung<span className="cur">_</span></h2>
               <label htmlFor="f-name">Vollständiger Name</label>
               <input id="f-name" type="text" autoComplete="name" required value={form.name} onChange={(e) => set('name', e.target.value)} />
               <p className="hint">Bitte vollständig, Fantasienamen gelten nicht :)</p>
@@ -186,7 +196,7 @@ export default function SignupPage() {
       </main>
 
       <footer className="fish">
-        <img src={fisch} alt="Ein blauer Fisch schaut skeptisch" width="240" height="248" />
+        <AsciiImage src={fisch} cols={64} alt="Ein blauer Fisch schaut skeptisch, als ASCII-Grafik" caption="fig. 1 – der fisch schaut dich an" />
       </footer>
     </>
   )

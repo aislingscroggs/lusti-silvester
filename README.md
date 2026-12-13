@@ -60,6 +60,30 @@ eintragen. Im Code muss nichts angepasst werden (`base: './'` in `vite.config.js
 Die Datenbank prüft außerdem: Vor- und Nachname, gültige E-Mail, jede E-Mail nur einmal,
 höchstens 5 Mitbringsel. Gäste können nur Name, E-Mail und Mitbringsel setzen.
 
+## Mailversand (Ein-Klick-Bestätigung + Benachrichtigung)
+
+Zwei Supabase Edge Functions verschicken Mails per SMTP:
+
+- `send-decision`: Im Admin-Bereich schickt „Zusage senden“ / „✓ Zusagen“ die Mail direkt an die
+  Anmeldung (5 Sekunden lang abbrechbar) und markiert sie als gesendet.
+- `notify-admins`: Bei jeder neuen Anmeldung bekommen alle Admins eine Mail mit Link zum Admin-Bereich.
+
+Einrichten:
+
+1. **SMTP-Zugang besorgen.** Mit Gmail: Google-Konto → Sicherheit → 2-Faktor-Authentifizierung an →
+   „App-Passwörter“ → neues App-Passwort erzeugen. Andere Anbieter gehen auch (SMTP mit Port 465).
+2. `cp supabase/.env.example supabase/.env` und ausfüllen. `WEBHOOK_SECRET` z.B. mit
+   `openssl rand -hex 24` erzeugen.
+3. Functions und Secrets hochladen (einmalig `npx supabase login`, Projekt-ID aus der Supabase-URL):
+   ```sh
+   npx supabase functions deploy send-decision notify-admins --project-ref DEIN-PROJEKT
+   npx supabase secrets set --env-file supabase/.env --project-ref DEIN-PROJEKT
+   ```
+4. [`supabase/03_mails.sql`](supabase/03_mails.sql) im SQL Editor ausführen – vorher `DEIN-PROJEKT` und
+   `DEIN-GEHEIMNIS` (= `WEBHOOK_SECRET`) ersetzen. Die Datei mit Geheimnis nicht committen.
+
+Gmail erlaubt etwa 500 Mails pro Tag – für die Party reicht das locker.
+
 ## Schriften
 
 Das Design nutzt **Termina** (Überschriften) und **Neue Helvetica** (Text). Beide sind Kaufschriften:
@@ -83,6 +107,8 @@ Ohne diese Schriften springen freie Ersatzschriften ein: Archivo extrabreit stat
 ```
 supabase/schema.sql          Tabellen, Zugriffsregeln, Live-Updates
 supabase/02_getraenkekarte.sql  Speicher für die Getränkekarte (PDF)
+supabase/03_mails.sql        Trigger: Admins bei neuer Anmeldung benachrichtigen
+supabase/functions/          Edge Functions: send-decision, notify-admins (SMTP)
 src/
   App.jsx                    Weiche: Anmeldeseite oder #admin
   content/invitation.js      Einladungstext

@@ -68,6 +68,20 @@ export async function deleteRegistration(id) {
   check(await supabase.from('registrations').delete().eq('id', id))
 }
 
+// Mail über die Edge Function verschicken; sie markiert die Anmeldung auch als gesendet.
+export async function sendDecision(id, subject, body) {
+  const { data, error } = await supabase.functions.invoke('send-decision', { body: { id, subject, body } })
+  if (error) {
+    let msg = error.message
+    try {
+      msg = (await error.context.json()).error || msg
+    } catch {}
+    if (/Failed to send a request|not found|404/i.test(msg)) msg = 'Mailversand ist noch nicht eingerichtet (README: Mailversand).'
+    throw new Error(msg)
+  }
+  return data
+}
+
 export async function getSettings() {
   return check(await supabase.from('settings').select('*').eq('id', 1).single())
 }
