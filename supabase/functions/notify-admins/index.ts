@@ -21,7 +21,9 @@ Deno.serve(async (req) => {
 
     const { count } = await db.from('registrations').select('id', { count: 'exact', head: true }).eq('sent', false)
     const guests: string[] = record.guests || []
-    const adminUrl = Deno.env.get('ADMIN_URL') || ''
+    // Link zum Admin-Bereich; "#admin" ergänzen, falls es beim Speichern verloren ging
+    let adminUrl = (Deno.env.get('ADMIN_URL') || '').trim()
+    if (adminUrl && !adminUrl.endsWith('#admin')) adminUrl = adminUrl.replace(/#.*$/, '').replace(/\/?$/, '/') + '#admin'
 
     await sendMail({
       to: emails,
@@ -29,10 +31,9 @@ Deno.serve(async (req) => {
       text: [
         `${record.name} hat sich für Silvester angemeldet.`,
         guests.length ? `Mitbringsel: ${guests.join(', ')}` : 'Kommt allein.',
-        '',
         `Offene Anmeldungen: ${count ?? '?'}`,
-        adminUrl && `Bestätigen: ${adminUrl}`,
-      ].filter((l) => l !== '').join('\n'),
+        ...(adminUrl ? ['', 'Zum Bestätigen im Admin-Bereich einloggen:', adminUrl] : []),
+      ].join('\n'),
     })
     return json({ ok: true, sent: emails.length })
   } catch (e) {
