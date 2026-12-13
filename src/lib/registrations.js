@@ -1,47 +1,6 @@
-// Anmeldungen: IDs, Zusammenführen bei erneutem Import, Status, Dubletten.
+// Status, Dubletten, Gästeliste und CSV-Export – reine Logik ohne Datenbank.
 
-const hash = (s) => {
-  let h = 5381
-  for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0
-  return (h >>> 0).toString(36)
-}
-
-export const makeId = (r) => hash(`${r.email}|${r.name}|${r.ts}`.toLowerCase())
-
-export const newItem = (r, order) => ({
-  id: makeId(r),
-  ...r,
-  sel: [true, ...r.guests.map(() => true)], // sel[0] = Anmelder:in, sel[1..] = Mitbringsel
-  sent: false,
-  sentAt: '',
-  order,
-})
-
-// Neue Zeilen in bestehende Anmeldungen einfügen; Häkchen bleiben erhalten.
-export function mergeRecords(items, records) {
-  const next = { ...items }
-  let added = 0, changed = 0
-  const start = Object.keys(items).length
-  records.forEach((r, i) => {
-    const id = makeId(r)
-    const old = next[id]
-    if (!old) {
-      next[id] = newItem(r, start + i)
-      added++
-    } else if (JSON.stringify(old.guests) !== JSON.stringify(r.guests)) {
-      const sel = [
-        old.sel[0],
-        ...r.guests.map((g) => {
-          const k = old.guests.indexOf(g)
-          return k >= 0 ? old.sel[k + 1] : true
-        }),
-      ]
-      next[id] = { ...old, guests: r.guests, sel }
-      changed++
-    }
-  })
-  return { items: next, added, changed }
-}
+export const MAX_GUESTS = 5
 
 export function status(it) {
   if (!it.sel[0]) return 'no'
@@ -50,14 +9,12 @@ export function status(it) {
 
 export const STATUS_LABEL = { yes: 'Zusage', part: 'Teilweise', no: 'Absage' }
 
-export const MAX_GUESTS = 5
-
 const norm = (n) => n.toLowerCase().replace(/\s+/g, ' ').trim()
 
 // Name -> alle Stellen, an denen er vorkommt (für "auch bei …"-Hinweise).
-export function buildNameIndex(items) {
+export function buildNameIndex(list) {
   const m = {}
-  Object.values(items).forEach((it) => {
+  list.forEach((it) => {
     ;[it.name, ...it.guests].forEach((n, k) => {
       ;(m[norm(n)] ||= []).push({ id: it.id, k, by: it.name })
     })
@@ -77,8 +34,25 @@ export function acceptedGuests(list) {
   return out.sort((a, b) => a.name.localeCompare(b.name, 'de'))
 }
 
-export const todayDe = () => {
-  const d = new Date()
-  const p = (n) => String(n).padStart(2, '0')
-  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`
+export function toCSV(list) {
+  const q = (v) => `"${String(v ?? '').replaceAll('"', '""')}"`
+  const head = ['Angemeldet am', 'Name', 'E-Mail', 'Status', 'Mail gesendet', 'Mitbringsel zugesagt', 'Mitbringsel abgesagt']
+  const rows = list.map((it) => [
+    it.ts,
+    it.name,
+    it.email,
+    STATUS_LABEL[status(it)],
+    it.sent ? it.sentAt || 'ja' : 'nein',
+    it.guests.filter((_, k) => it.sel[0] && it.sel[k + 1]).join(', '),
+    it.guests.filter((_, k) => !(it.sel[0] && it.sel[k + 1])).join(', '),
+  ])
+  return [head, ...rows].map((r) => r.map(q).join(';')).join('\n')
+}
+
+export function downloadFile(name, text, type) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob(['﻿' + text], { type }))
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }

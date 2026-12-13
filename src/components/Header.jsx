@@ -1,4 +1,4 @@
-export default function Header({ list }) {
+export default function Header({ list, signupOpen }) {
   const people = list.reduce((s, it) => s + 1 + it.guests.length, 0)
   const accepted = list.reduce(
     (s, it) => s + (it.sel[0] ? 1 + it.sel.slice(1).filter(Boolean).length : 0),
@@ -15,7 +15,7 @@ export default function Header({ list }) {
     <header>
       <div className="wrap">
         <h1>Silvester in der Lusti</h1>
-        <p>Anmeldungen sichten, abhaken, Mail kopieren.</p>
+        <p>Admin · Anmeldung {signupOpen ? 'offen' : 'geschlossen'} · <a href="#">Zur Anmeldeseite</a></p>
         <div className="stats">
           {stats.map(([n, l]) => (
             <div key={l}>

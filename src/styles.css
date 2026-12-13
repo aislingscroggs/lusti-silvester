@@ -64,3 +64,54 @@ ol{padding-inline-start:20px}
 h2.sub{margin:28px 0 4px}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{padding-bottom:40px}
+
+/* ---------- Anmeldeseite ---------- */
+header a{color:inherit}
+.hero{background:var(--acc);color:#1a1226;padding:48px 0 40px}
+.hero h1{font-size:clamp(36px,7vw,64px)}
+.lead{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:14px 0 0;font-weight:500}
+.signup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-top:32px;padding-bottom:56px;align-items:start}
+@media(max-width:860px){.signup{grid-template-columns:minmax(0,1fr)}.formbox{order:-1}}
+.info section{margin-bottom:36px}
+.info h2{margin-bottom:14px}
+.program{list-style:none;padding:0;margin:0}
+.program li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.program b{font-family:Unbounded,sans-serif;color:var(--acc)}
+.floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.floor{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.floor b{font:600 18px Unbounded,sans-serif}
+.floor p{margin:6px 0 0;color:var(--mute)}
+.pill{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:99px;background:var(--gold);color:#1a1226;font-weight:600;font-size:14px}
+.rules{margin:0}
+.rules div{padding:10px 0;border-top:1px solid var(--line)}
+.rules dt{font-weight:600}
+.rules dd{margin:2px 0 0;color:var(--mute)}
+.formbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:16px}
+@media(max-width:860px){.formbox{position:static}}
+.formbox h2{margin-bottom:12px}
+.formbox label{display:block;font-weight:600;margin:14px 0 4px}
+.formbox input[type=email],.formbox input[type=password]{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.formbox input[type=text]{background:var(--bg)}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:600;padding:0}
+.guest{display:flex;gap:8px;margin-top:8px}
+.guest button{flex:none;width:44px;padding:0;font-size:20px}
+button.add{margin-top:8px;background:transparent;border-style:dashed}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.formbox label.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:18px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:var(--no);font-weight:600}
+button.big{width:100%;margin-top:16px;min-height:52px;font-size:17px}
+.done p{color:var(--mute)}
+
+/* ---------- Admin ---------- */
+button.danger{margin-top:18px;background:transparent;color:var(--no);border-color:var(--no)}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card a{color:var(--acc);overflow-wrap:anywhere}
+.login{max-width:440px;padding-top:56px}
+.login .formbox{position:static}
+.login a{color:var(--acc)}
+.setup{padding-top:56px;max-width:720px}
+.pad{padding-top:40px}

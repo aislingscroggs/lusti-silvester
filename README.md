@@ -1,52 +1,96 @@
 # Silvester Lusti – Anmeldungen
 
-Admin-Tool für die Silvesterparty: Anmeldungen aus dem Google Formular (CSV) importieren,
-pro Anmeldung die Person und ihre Mitbringsel einzeln zu- oder absagen und den passenden
-Mailtext (Zusage / Teilweise / Absage) kopieren. Dazu eine alphabetische Gästeliste für die Security.
+- **Öffentliche Seite** (`/`): Einladung mit Programm und Regeln, Anmeldeformular
+  (vollständiger Name, E-Mail, bis zu 5 Mitbringsel).
+- **Admin-Bereich** (`/#admin`, mit Login): Anmeldungen live sehen, die Person und jedes Mitbringsel
+  einzeln zu- oder absagen, den passenden Mailtext (Zusage / Teilweise / Absage) kopieren,
+  Gästeliste für die Security, Mailvorlagen bearbeiten, Anmeldung öffnen/schließen, CSV-Export.
 
-Alle Daten bleiben im Browser (localStorage). Es gibt keinen Server. Über „Import & Backup“
-lässt sich ein Backup als JSON herunterladen und auf einem anderen Gerät wieder laden.
+Frontend: Vite + React auf GitHub Pages. Datenbank und Login: [Supabase](https://supabase.com) (Gratis-Tarif).
 
-## Lokal starten
+## Einrichten
+
+### 1. Supabase
+
+1. Auf supabase.com ein kostenloses Projekt anlegen (Region z.B. Frankfurt).
+2. **SQL Editor → New query**: den Inhalt von [`supabase/schema.sql`](supabase/schema.sql) einfügen und ausführen.
+3. **Authentication → Sign In / Providers**: „Allow new users to sign up“ **ausschalten**
+   (nur du sollst ein Konto haben).
+4. **Authentication → Users → Add user → Create new user**: deine E-Mail und ein Passwort,
+   „Auto Confirm User“ anhaken.
+5. Im SQL Editor dich zum Admin machen:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'deine@adresse.at';
+   ```
+6. **Project Settings → API Keys**: die Project URL und den **Publishable key** (bzw. „anon public“)
+   notieren. Diesen Schlüssel darf jede:r sehen – die Regeln aus `schema.sql` schützen die Daten.
+   Den **secret / service_role** Key nie verwenden oder veröffentlichen.
+
+### 2. Lokal starten
 
 ```sh
+cp .env.example .env.local   # URL und Key eintragen
 npm install
 npm run dev
 ```
 
+### 3. GitHub Pages
+
+1. Neues Repository auf GitHub anlegen und den Code pushen (Branch `main`).
+   Der Repo-Name bestimmt die URL: `https://<benutzername>.github.io/<repo-name>/`
+2. **Settings → Secrets and variables → Actions → Variables**: `VITE_SUPABASE_URL` und
+   `VITE_SUPABASE_KEY` anlegen.
+3. **Settings → Pages → Source**: „GitHub Actions“ wählen.
+4. Jeder Push auf `main` baut und veröffentlicht die Seite (`.github/workflows/deploy.yml`).
+   Nach Schritt 2/3 einmal unter **Actions → Deploy to GitHub Pages → Run workflow** starten.
+
+**URL ändern:** Repo umbenennen (Settings → General) oder unter Settings → Pages eine eigene Domain
+eintragen. Im Code muss nichts angepasst werden (`base: './'` in `vite.config.js`).
+
+## Wer darf was?
+
+| | Gäste | Admin |
+|---|---|---|
+| Sich eintragen (solange offen) | ✓ | ✓ |
+| Anmeldungen lesen | – | ✓ |
+| Häkchen setzen, löschen, Vorlagen ändern | – | ✓ |
+
+Die Datenbank prüft außerdem: Vor- und Nachname, gültige E-Mail, jede E-Mail nur einmal,
+höchstens 5 Mitbringsel. Gäste können nur Name, E-Mail und Mitbringsel setzen.
+
+## Inhalte anpassen
+
+- Einladungstext, Programm, Regeln: [`src/content/invitation.js`](src/content/invitation.js)
+- Standard-Mailvorlagen: [`src/lib/mail.js`](src/lib/mail.js). Im Admin-Bereich unter „Mailvorlagen“
+  bearbeitete Texte werden in der Datenbank gespeichert und haben Vorrang.
+
 ## Aufbau
 
 ```
+supabase/schema.sql          Tabellen, Zugriffsregeln, Live-Updates
 src/
-  App.jsx                    Tabs, State, Speichern
+  App.jsx                    Weiche: Anmeldeseite oder #admin
+  content/invitation.js      Einladungstext
+  pages/
+    SignupPage.jsx           Öffentliche Seite mit Formular
+    AdminPage.jsx            Login-Prüfung, Daten laden, live aktualisieren
   components/
+    Login.jsx                Admin-Login
     Header.jsx               Titel und Zahlen
     Registrations.jsx        Liste, Suche, Filter
-    RegistrationPanel.jsx    Häkchen pro Person, Mailtext
+    RegistrationPanel.jsx    Häkchen pro Person, Mailtext, Löschen
     GuestList.jsx            Gästeliste für die Security
     Templates.jsx            Mailvorlagen bearbeiten
-    ImportView.jsx           CSV-Import, Backup, Löschen
+    Settings.jsx             Anmeldung öffnen/schließen, CSV-Export, Abmelden
     Toast.jsx                Hinweis-Einblendung, Kopieren
   lib/
-    csv.js                   CSV lesen, Spalten erkennen
-    registrations.js         IDs, Zusammenführen, Status, Dubletten
-    mail.js                  Standard-Vorlagen, Mail bauen
-    storage.js               localStorage, Backup
-    sample.js                Beispieldaten
+    supabase.js              Verbindung
+    api.js                   Alle Datenbank-Zugriffe
+    registrations.js         Status, Dubletten, Gästeliste, CSV
+    mail.js                  Mailvorlagen, Mail bauen
   styles.css
 ```
 
-## Veröffentlichen auf GitHub Pages
+## Nach der Party
 
-1. Auf GitHub ein neues Repository anlegen. Der Name bestimmt die URL:
-   `https://<benutzername>.github.io/<repo-name>/`
-2. Den Code pushen (Branch `main`).
-3. Im Repo unter **Settings → Pages → Build and deployment → Source** „GitHub Actions“ wählen.
-4. Bei jedem Push auf `main` baut und veröffentlicht `.github/workflows/deploy.yml` die Seite.
-
-**URL ändern:** Repo umbenennen (Settings → General), oder unter Settings → Pages eine eigene
-Domain eintragen. Weil `vite.config.js` relative Pfade nutzt (`base: './'`), muss im Code nichts
-angepasst werden.
-
-Hinweis: Lokal gespeicherte Daten hängen an der genauen Adresse. Vor einem URL-Wechsel ein Backup
-herunterladen und danach unter der neuen URL wieder laden.
+Daten löschen (im SQL Editor): `delete from public.registrations;`

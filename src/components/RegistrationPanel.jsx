@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
 import { copyText } from './Toast.jsx'
 import { buildMail } from '../lib/mail.js'
-import { MAX_GUESTS, STATUS_LABEL, occurrences, status, todayDe } from '../lib/registrations.js'
+import { MAX_GUESTS, STATUS_LABEL, occurrences, status } from '../lib/registrations.js'
 
-export default function RegistrationPanel({ it, tpl, nameIndex, onUpdate, toast }) {
+export default function RegistrationPanel({ it, tpl, nameIndex, onUpdate, onDelete, toast }) {
   const mail = buildMail(it, tpl)
   const st = status(it)
 
   // Mailtext ist editierbar; bei Änderung der Häkchen/Vorlagen neu erzeugen.
   const [body, setBody] = useState(mail.body)
+  const [armDelete, setArmDelete] = useState(false)
   useEffect(() => setBody(mail.body), [mail.body])
 
   const toggle = (k, on) => onUpdate({ sel: it.sel.map((v, i) => (i === k ? on : v)) })
   const setAll = (on) => onUpdate({ sel: it.sel.map(() => on) })
   const toggleSent = () => {
-    onUpdate({ sent: !it.sent, sentAt: it.sent ? '' : todayDe() })
+    onUpdate({ sent: !it.sent, sentAt: it.sent ? '' : new Date().toLocaleDateString('de-AT') })
     toast(it.sent ? 'Wieder offen' : 'Als gesendet markiert')
   }
 
@@ -100,6 +101,9 @@ export default function RegistrationPanel({ it, tpl, nameIndex, onUpdate, toast 
           {it.sent && it.sentAt && `Gesendet am ${it.sentAt}. `}
           Du kannst den Text vor dem Kopieren noch anpassen.
         </p>
+        <button className="danger" onClick={() => (armDelete ? onDelete() : setArmDelete(true))}>
+          {armDelete ? 'Wirklich löschen? Nochmal klicken' : 'Anmeldung löschen'}
+        </button>
       </div>
     </>
   )

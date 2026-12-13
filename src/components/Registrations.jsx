@@ -8,11 +8,11 @@ const FILTERS = [
   ['all', 'Alle'],
 ]
 
-export default function Registrations({ items, list, tpl, onUpdate, toast }) {
+export default function Registrations({ list, tpl, onUpdate, onDelete, toast }) {
   const [filter, setFilter] = useState('open')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(null)
-  const nameIndex = useMemo(() => buildNameIndex(items), [items])
+  const nameIndex = useMemo(() => buildNameIndex(list), [list])
 
   const q = query.trim().toLowerCase()
   const visible = list.filter(
@@ -47,7 +47,9 @@ export default function Registrations({ items, list, tpl, onUpdate, toast }) {
       </div>
       <div className="grid">
         <div className="list">
-          {visible.length === 0 && <p className="note">Keine Anmeldungen in dieser Ansicht.</p>}
+          {visible.length === 0 && (
+            <p className="note">{list.length ? 'Keine Anmeldungen in dieser Ansicht.' : 'Noch keine Anmeldungen. Neue erscheinen hier automatisch.'}</p>
+          )}
           {visible.map((it) => {
             const st = it.sent ? status(it) : 'open'
             const dup = [it.name, ...it.guests].some((n) => occurrences(nameIndex, n).length > 1)
@@ -81,6 +83,7 @@ export default function Registrations({ items, list, tpl, onUpdate, toast }) {
               tpl={tpl}
               nameIndex={nameIndex}
               onUpdate={(patch) => onUpdate(current.id, patch)}
+              onDelete={() => onDelete(current.id)}
               toast={toast}
             />
           ) : (
