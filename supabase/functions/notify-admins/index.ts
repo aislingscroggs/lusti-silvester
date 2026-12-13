@@ -9,10 +9,12 @@ Deno.serve(async (req) => {
     const { record } = await req.json()
     const db = serviceClient()
 
-    const { data: admins } = await db.from('admins').select('user_id')
+    const { data: admins, error: aErr } = await db.from('admins').select('user_id')
+    if (aErr) throw new Error(`Admins lesen: ${aErr.message}`)
     const emails: string[] = []
     for (const a of admins || []) {
-      const { data } = await db.auth.admin.getUserById(a.user_id)
+      const { data, error } = await db.auth.admin.getUserById(a.user_id)
+      if (error) throw new Error(`Admin-Konto lesen: ${error.message}`)
       if (data?.user?.email) emails.push(data.user.email)
     }
     if (!emails.length) return json({ ok: true, sent: 0 })

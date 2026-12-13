@@ -12,7 +12,8 @@ Deno.serve(async (req) => {
     const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
     const { data: u } = await db.auth.getUser(token)
     if (!u?.user) return json({ error: 'Nicht eingeloggt' }, 401)
-    const { data: adm } = await db.from('admins').select('user_id').eq('user_id', u.user.id).maybeSingle()
+    const { data: adm, error: aErr } = await db.from('admins').select('user_id').eq('user_id', u.user.id).maybeSingle()
+    if (aErr) throw new Error(`Admins lesen: ${aErr.message}`)
     if (!adm) return json({ error: 'Kein Admin' }, 403)
 
     const { id, subject, body } = await req.json()

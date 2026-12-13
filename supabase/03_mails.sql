@@ -5,6 +5,11 @@
 --   DEIN-GEHEIMNIS  → derselbe Wert wie WEBHOOK_SECRET in supabase/.env
 -- Diese Datei mit eingetragenem Geheimnis NICHT committen – nur im SQL Editor einfügen.
 
+-- Rechte für die Edge Functions (Server-Rolle). Neue Supabase-Projekte vergeben die nicht automatisch.
+grant usage on schema public to service_role;
+grant select, update on public.registrations to service_role;
+grant select on public.admins, public.settings to service_role;
+
 create extension if not exists pg_net with schema extensions;
 
 -- Nicht über die API erreichbar (eigenes Schema)
