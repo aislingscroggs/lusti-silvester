@@ -34,6 +34,25 @@ export function acceptedGuests(list) {
   return out.sort((a, b) => a.name.localeCompare(b.name, 'de'))
 }
 
+// Einlass: wer darf rein, wer ist schon da
+export const admittedIdx = (it) => (it.sel[0] ? it.sel.map((v, k) => (v ? k : -1)).filter((k) => k >= 0) : [])
+
+export function checkinStats(list) {
+  let admitted = 0, inside = 0
+  list.forEach((it) => {
+    admittedIdx(it).forEach((k) => {
+      admitted++
+      if (it.checked[k]) inside++
+    })
+  })
+  return { admitted, inside }
+}
+
+export const parseTicket = (text) => {
+  const m = /^LUSTI:([0-9a-f-]{36})$/i.exec(String(text).trim())
+  return m ? m[1].toLowerCase() : null
+}
+
 export function toCSV(list) {
   const q = (v) => `"${String(v ?? '').replaceAll('"', '""')}"`
   const head = ['Angemeldet am', 'Name', 'E-Mail', 'Status', 'Mail gesendet', 'Mitbringsel zugesagt', 'Mitbringsel abgesagt']

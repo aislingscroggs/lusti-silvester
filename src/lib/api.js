@@ -10,6 +10,7 @@ const fmt = (iso) =>
 export function fromRow(r) {
   const guests = r.guests || []
   const sel = Array.isArray(r.sel) && r.sel.length === guests.length + 1 ? r.sel : [true, ...guests.map(() => true)]
+  const checked = Array.isArray(r.checked) && r.checked.length === guests.length + 1 ? r.checked : [false, ...guests.map(() => false)]
   return {
     id: r.id,
     createdAt: r.created_at,
@@ -18,6 +19,7 @@ export function fromRow(r) {
     email: r.email,
     guests,
     sel,
+    checked,
     sent: r.sent,
     sentAt: r.sent_at ? fmt(r.sent_at).split(',')[0] : '',
   }
@@ -57,6 +59,7 @@ export async function listRegistrations() {
 export async function updateRegistration(id, patch) {
   const row = {}
   if ('sel' in patch) row.sel = patch.sel
+  if ('checked' in patch) row.checked = patch.checked
   if ('sent' in patch) {
     row.sent = patch.sent
     row.sent_at = patch.sent ? new Date().toISOString() : null

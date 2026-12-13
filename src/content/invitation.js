@@ -67,7 +67,7 @@ export const invitation = {
   ],
 
   formNote:
-    'Du bekommst eine Bestätigung oder eine Absage per Mail. Deine Mitbringsel werden in der Bestätigung erwähnt – es kann also sein, dass nur du oder ein Teil deiner Mitbringsel kommen kann.',
+    'Du bekommst eine Bestätigung oder eine Absage per Mail. Deine Mitbringsel werden in der Bestätigung erwähnt – es kann also sein, dass nur du oder ein Teil deiner Mitbringsel kommen kann. In der Bestätigung ist dein QR-Code für den Einlass. Schau sicherheitshalber auch im Spam-Ordner nach.',
 
   privacy:
     'Wir speichern deine Angaben nur, um die Party zu organisieren, und löschen sie danach.',

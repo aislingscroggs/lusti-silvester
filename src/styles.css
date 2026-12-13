@@ -177,3 +177,26 @@ button.danger:hover{background:var(--no);color:#000}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--acc);color:#000;padding:10px 16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;box-shadow:var(--glow)}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ---------- Einlass ---------- */
+.checkin{max-width:620px;padding:16px 0 48px}
+.ci-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ci-top .big{width:auto;flex:1 1 220px;margin:0}
+.ci-count{font-size:15px;text-transform:uppercase;font-weight:700}
+.ci-count b{font:400 34px var(--pixel);color:var(--acc)}
+.scanner{position:relative;margin-top:14px;border:2px solid var(--acc);background:#000;aspect-ratio:1/1;overflow:hidden}
+.scanner video{width:100%;height:100%;object-fit:cover;display:block}
+.scanner .frame{position:absolute;inset:18%;border:3px solid var(--acc);box-shadow:0 0 0 999px rgba(0,0,0,.35),var(--glow)}
+.ci-card{margin-top:16px;padding:20px;border:3px solid var(--acc);background:var(--card)}
+.ci-card h2{font:800 clamp(24px,6vw,34px) var(--display);font-stretch:125%;text-transform:uppercase}
+.ci-card.good{border-color:var(--acc)}.ci-card.good h2{color:var(--acc)}
+.ci-card.done{border-color:var(--mute)}.ci-card.done h2{color:var(--mute)}
+.ci-card.bad{border-color:var(--no)}.ci-card.bad h2{color:var(--no)}
+.ci-name{font-size:20px;font-weight:700;margin:8px 0}
+.ci-people{list-style:none;padding:0;margin:14px 0}
+.ci-people li{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:17px}
+.ci-people li button{min-width:136px;min-height:48px}
+.ci-people li.no{color:var(--mute)}
+.ci-search{margin-top:28px}
+.ci-search label{display:block;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--pale);margin-bottom:6px}
+.ci-hit{display:block;width:100%;text-align:start;margin-top:6px;text-transform:none;letter-spacing:0;font-size:16px}

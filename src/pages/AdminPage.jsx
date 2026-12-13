@@ -5,6 +5,7 @@ import Registrations from '../components/Registrations.jsx'
 import GuestList from '../components/GuestList.jsx'
 import Templates from '../components/Templates.jsx'
 import Settings from '../components/Settings.jsx'
+import CheckIn from '../components/CheckIn.jsx'
 import { useToast } from '../components/Toast.jsx'
 import * as api from '../lib/api.js'
 import { DEFAULT_TEMPLATES } from '../lib/mail.js'
@@ -12,6 +13,7 @@ import { supabase } from '../lib/supabase.js'
 
 const TABS = [
   ['list', 'Anmeldungen'],
+  ['checkin', 'Einlass'],
   ['guests', 'Gästeliste (Security)'],
   ['tpl', 'Mailvorlagen'],
   ['settings', 'Einstellungen'],
@@ -150,6 +152,7 @@ function Dashboard({ email }) {
             toast={showToast}
           />
         )}
+        {tab === 'checkin' && <CheckIn list={list} onUpdate={update} />}
         {tab === 'guests' && <GuestList list={list} toast={showToast} />}
         {tab === 'tpl' && <Templates tpl={settings.templates} onChange={changeTemplates} toast={showToast} />}
         {tab === 'settings' && (

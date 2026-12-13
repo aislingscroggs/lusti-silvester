@@ -79,8 +79,14 @@ Einrichten:
    npx supabase functions deploy send-decision notify-admins --project-ref DEIN-PROJEKT
    npx supabase secrets set --env-file supabase/.env --project-ref DEIN-PROJEKT
    ```
-4. [`supabase/03_mails.sql`](supabase/03_mails.sql) im SQL Editor ausführen – vorher `DEIN-PROJEKT` und
+4. [`supabase/03_mails.sql`](supabase/03_mails.sql) und [`supabase/04_einlass.sql`](supabase/04_einlass.sql) im SQL Editor ausführen – vorher `DEIN-PROJEKT` und
    `DEIN-GEHEIMNIS` (= `WEBHOOK_SECRET`) ersetzen. Die Datei mit Geheimnis nicht committen.
+
+Wichtig gegen Spam: `MAIL_FROM` muss dieselbe Adresse wie `SMTP_USER` sein.
+
+Zusagen enthalten einen **QR-Code für den Einlass**. Im Admin-Bereich unter „Einlass“ scannt man ihn mit
+der Handykamera und hakt die Personen der Anmeldung einzeln oder alle auf einmal ab. Ohne QR-Code geht
+es über die Namenssuche.
 
 Gmail erlaubt etwa 500 Mails pro Tag – für die Party reicht das locker.
 
@@ -108,6 +114,7 @@ Ohne diese Schriften springen freie Ersatzschriften ein: Archivo extrabreit stat
 supabase/schema.sql          Tabellen, Zugriffsregeln, Live-Updates
 supabase/02_getraenkekarte.sql  Speicher für die Getränkekarte (PDF)
 supabase/03_mails.sql        Trigger: Admins bei neuer Anmeldung benachrichtigen
+supabase/04_einlass.sql      Spalte für den Einlass (wer ist schon da)
 supabase/functions/          Edge Functions: send-decision, notify-admins (SMTP)
 src/
   App.jsx                    Weiche: Anmeldeseite oder #admin
@@ -124,6 +131,8 @@ src/
     GuestList.jsx            Gästeliste für die Security
     Templates.jsx            Mailvorlagen bearbeiten
     Settings.jsx             Anmeldung öffnen/schließen, Getränkekarte, CSV-Export, Abmelden
+    CheckIn.jsx              Einlass: QR scannen, Namen suchen, Personen abhaken
+    QrScanner.jsx            Kamera + QR-Erkennung (jsQR)
     Toast.jsx                Hinweis-Einblendung, Kopieren
   lib/
     supabase.js              Verbindung
