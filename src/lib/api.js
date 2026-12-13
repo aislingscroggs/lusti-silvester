@@ -72,9 +72,8 @@ export async function updateSettings(patch) {
   check(await supabase.from('settings').update(patch).eq('id', 1))
 }
 
-export async function isAdmin(userId) {
-  const rows = check(await supabase.from('admins').select('user_id').eq('user_id', userId))
-  return rows.length > 0
+export async function isAdmin() {
+  return check(await supabase.rpc('is_admin')) === true
 }
 
 // Live-Änderungen: callback({type:'INSERT'|'UPDATE'|'DELETE', item?, id})

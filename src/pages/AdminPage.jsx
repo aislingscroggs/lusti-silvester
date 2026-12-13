@@ -20,6 +20,7 @@ const TABS = [
 export default function AdminPage() {
   const [session, setSession] = useState(undefined) // undefined = lädt
   const [admin, setAdmin] = useState(null)
+  const [adminError, setAdminError] = useState('')
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
@@ -29,11 +30,17 @@ export default function AdminPage() {
 
   useEffect(() => {
     setAdmin(null)
-    if (session) api.isAdmin(session.user.id).then(setAdmin, () => setAdmin(false))
+    setAdminError('')
+    if (session)
+      api.isAdmin().then(setAdmin, (e) => {
+        setAdminError(e.message || String(e))
+        setAdmin(false)
+      })
   }, [session])
 
   if (session === undefined || (session && admin === null)) return <p className="wrap note pad">Lade…</p>
-  if (!session || !admin) return <Login notAdmin={session && admin === false} />
+  if (!session || !admin)
+    return <Login notAdmin={session && admin === false} email={session?.user.email} error={adminError} />
   return <Dashboard email={session.user.email} />
 }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 
-export default function Login({ notAdmin }) {
+export default function Login({ notAdmin, email: sessionEmail, error: adminError }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -22,7 +22,11 @@ export default function Login({ notAdmin }) {
         <h2>Admin-Login</h2>
         {notAdmin ? (
           <>
-            <p className="err">Dieses Konto ist kein Admin. Siehe README: „Admin festlegen“.</p>
+            {adminError ? (
+              <p className="err">Admin-Prüfung fehlgeschlagen: {adminError}</p>
+            ) : (
+              <p className="err">Das Konto {sessionEmail} ist kein Admin. Siehe README: „Admin festlegen“.</p>
+            )}
             <button type="button" onClick={() => supabase.auth.signOut()}>Abmelden</button>
           </>
         ) : (

@@ -46,6 +46,7 @@ create function public.signup_is_open() returns boolean
   as $$ select signup_open from public.settings where id = 1 $$;
 
 grant execute on function public.signup_is_open() to anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
 
 -- ---------------------------------------------------------------- Rechte
 
@@ -58,6 +59,12 @@ revoke all on public.registrations from anon;
 grant insert (name, email, guests) on public.registrations to anon;
 revoke all on public.settings from anon;
 revoke all on public.admins   from anon;
+
+-- Eingeloggte: Tabellenrechte ausdrücklich vergeben (neue Supabase-Projekte tun das nicht mehr
+-- automatisch). Wer was sehen darf, regeln trotzdem die Policies unten: nur Admins.
+grant select, insert, update, delete on public.registrations to authenticated;
+grant select, update on public.settings to authenticated;
+grant select on public.admins to authenticated;
 
 create policy "Eintragen, solange die Anmeldung offen ist"
   on public.registrations for insert to anon, authenticated
